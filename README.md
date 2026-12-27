@@ -65,3 +65,10 @@ Further tests cover 32,768 supply instances, 48 tight module allocations, all 1,
 ## Citation
 
 [CITATION.cff](CITATION.cff) gives the preferred manuscript citation and the metadata for the accompanying code. [SHA256SUMS.txt](SHA256SUMS.txt) includes the manuscript, source, program, this guide and both metadata files.
+
+
+## End-to-End Lean 4 Formalization (`v1.0.1`)
+
+The accompanying archive `p5-erdos-hajnal-lean4-v101.tar.gz` provides an end-to-end Lean 4 formalization covering all six numbered statements of the paper unconditionally (including the variable-form Lovasz local lemma lower bound from scratch) with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), verified by `lake --wfail build`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` (`19,010` exported declarations). See `LEAN_BUNDLE/SCOPE.md` and `LEAN_BUNDLE/README.md` inside the archive for details.
+
+- Zenodo Concept Archive: `https://doi.org/10.5281/zenodo.25693307` (`v1.0.0`: `https://doi.org/10.5281/zenodo.25693308`)

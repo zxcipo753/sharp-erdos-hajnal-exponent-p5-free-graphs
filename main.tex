@@ -558,9 +558,13 @@ fractional colorings on selected rational inputs by summing the
 weights of the final stable sets. The proofs above are independent
 of these computations.
 
+\subsection*{Formalization}
+
+An accompanying Lean~4 formalization archive (\texttt{p5-erdos-hajnal-lean4-v101.tar.gz}) accompanies this release and proves all six numbered results of the paper unconditionally (including the weighted quadratic fractional coloring theorem, the sharp Erd\H{o}s--Hajnal exponent $1/3$ for $P_5$ and $\overline{P_5}$, the module allocation and row-module lemmas, and the variable-form Lov\'asz local lemma lower bound from scratch), using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (19{,}010 declarations) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction steps.
+
 \section*{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{10}
 \small
