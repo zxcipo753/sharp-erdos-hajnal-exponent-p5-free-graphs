@@ -1,0 +1,20 @@
+{
+  "challenge_module": "PFiveChallenge",
+  "solution_module": "PFiveSolution",
+  "theorem_names": [
+    "PFive.coloring",
+    "PFive.sharp",
+    "PFive.allocation",
+    "PFive.divisible",
+    "PFive.row_modules",
+    "PFive.ramsey",
+    "PFive.free_iff",
+    "PFive.unit_bound",
+    "PFive.min_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

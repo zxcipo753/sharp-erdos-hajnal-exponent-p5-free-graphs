@@ -1,0 +1,298 @@
+version: v0.4
+
+project:
+  name: "The sharp Erdős–Hajnal exponent for the five-vertex path"
+  authors:
+    - name: Peiwei Wu
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+  responsible_maintainers:
+    - Qian Peng
+  license: MIT
+  description: >-
+    For a finite simple graph G with no induced five-vertex path, nonnegative
+    real vertex weights b admit nonnegative real weights on stable sets
+    covering bᵥ² at each vertex at total cost at most ω_b(G)². For every
+    nonnegative real vector a, ∑ᵥ aᵥ bᵥ² ≤ α_a(G)ω_b(G)². Unit weights give
+    |V(G)| ≤ α(G)ω(G)² and an attained fractional minimum χ_f(G) ≤ ω(G)².
+    Thus each graph of order n ≥ 1 in this class has a clique or stable set
+    of size at least n^(1/3). A triangle-free Ramsey estimate gives examples of
+    order 256k·2^(3k) with maximum homogeneous size at most 512k·2^k for
+    every integer k ≥ 12. The infimum of log(max(α,ω))/log n over orders
+    n ≥ 2 is 1/3 for the class and for its complements. For each real 0 ≤ d < 2
+    the ratios |V(G)|/(α(G)ω(G)^d) and χ_f(G)/ω(G)^d exceed any prescribed
+    threshold together on some nonempty graph in this class. The proof
+    develops divisible supplies, simultaneous allocation over cliques and
+    a component lemma for rows of nonneighbors.
+    The coloring and order bounds require G itself to be induced-P₅-free.
+    Coloring here is fractional. Ordinary integral coloring is outside scope.
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C35, 05C75, 05C15]
+
+sources:
+  - type: paper
+    title: "The sharp Erdős–Hajnal exponent for the five-vertex path"
+    authors: [Peiwei Wu, Qian Peng]
+    id: "doi:10.5281/zenodo.25694498"
+    location: "Zenodo preprint v1.0.1, 28 December 2026, main.tex §§1–4"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorems 1.1 and 1.2, Lemmas 2.1, 2.2, 3.1 and 4.1, the induced-path
+      interpretation and the unit-weight consequences. The concept DOI is
+      10.5281/zenodo.25693307. The author contributions section records
+      both authors' participation. Qian Peng is the sole corresponding author.
+      The comparison uses the v1.0.1 manuscript, including its conventions
+      for finite simple graphs and induced subgraphs.
+
+  - type: paper
+    title: "A quadratic binding function for (P₅,C₅)-free graphs"
+    authors: [Ran Chen, Di Wu, Baogang Xu]
+    id: "arXiv:2612.22449v2"
+    location: "Preprint, 2026, Theorem 1.2 and Lemma 3.5"
+    relationship: adapts
+    note: >-
+      Wu and Peng adapt the homogeneous-set observation in Lemma 3.5.
+      The row argument retains the component property while allowing induced
+      five-cycles. It uses no comparability assumption. The integral coloring
+      result under two exclusions serves as a comparison.
+
+  - type: paper
+    title: "Fractionally colouring P₅-free graphs"
+    authors: [Tung H. Nguyen]
+    id: "arXiv:2510.05724v3"
+    location: "Preprint, 2025, revised 2026, Theorems 1.4 and 1.7 and discussion after 1.4"
+    relationship: adapts
+    note: >-
+      Nguyen obtained |G| ≤ α(G)ω(G)^d and χ_f(G) ≤ ω(G)^d for some
+      absolute d and suggested d = 2 after Theorem 1.4. The development
+      uses the suggested complements of triangle-free graphs for the lower
+      examples and proves the power two with coefficient one directly.
+
+  - type: paper
+    title: "Asymptotic lower bounds for Ramsey functions"
+    authors: [Joel Spencer]
+    id: "doi:10.1016/0012-365X(77)90044-9"
+    location: "Discrete Mathematics 20 (1977), 69–76, §§1–2"
+    relationship: adapts
+    note: >-
+      Lemma 4.1 makes the local-lemma Ramsey construction quantitative.
+      The library proves the needed Boolean-coordinate avoidance criterion
+      and all estimates internally. It does not assume an asymptotic Ramsey bound.
+
+  - type: paper
+    title: "On Representatives of Subsets"
+    authors: [P. Hall]
+    id: "doi:10.1112/jlms/s1-10.37.26"
+    location: "Journal of the London Mathematical Society s1-10 (1935), 26–30"
+    relationship: adapts
+    note: >-
+      The neighborhood condition named in §2 is adapted to nonnegative real
+      demands and capacities. Lemma 2.2 proves the divisible version by
+      optimization. It makes no integral matching assertion.
+
+  - type: paper
+    title: "Induced subgraph density. VII. The five-vertex path"
+    authors: [Tung Nguyen, Alex Scott, Paul Seymour]
+    id: "doi:10.1112/plms.70133"
+    location: "Proceedings of the London Mathematical Society 132(3) (2026), e70133"
+    relationship: background
+    note: >-
+      The introduction compares the earlier positive exponent with the sharp
+      value. The lower bound here follows directly from the weighted inequality.
+
+  - type: paper
+    title: "Ramsey-type theorems"
+    authors: [P. Erdős, A. Hajnal]
+    id: "doi:10.1016/0166-218X(89)90045-0"
+    location: "Discrete Applied Mathematics 25 (1989), 37–52"
+    relationship: background
+    note: "The general Erdős–Hajnal question motivates the single forbidden path."
+
+  - type: paper
+    title: "The Ramsey number R(3,t) has order of magnitude t²/log t"
+    authors: [J. H. Kim]
+    id: "doi:10.1002/rsa.3240070302"
+    location: "Random Structures & Algorithms 7(3) (1995), 173–207"
+    relationship: background
+    note: "Section 4 mentions a stronger asymptotic estimate. Lemma 4.1 avoids it."
+
+  - type: paper
+    title: "Polynomial χ-boundedness for excluding P₅"
+    authors: [Tung H. Nguyen]
+    id: "arXiv:2512.24907v4"
+    location: "Preprint, 2025, revised 2026, Theorem 1.3"
+    relationship: background
+    note: "The polynomial bound for ordinary coloring provides context in §1."
+
+  - type: paper
+    title: "Erdős-Hajnal for excluding paths"
+    authors: [Tung H. Nguyen]
+    id: "arXiv:2610.24887v2"
+    location: "Preprint, 2026, Theorem 1.2"
+    relationship: background
+    note: "The discussion in §1 places the five-vertex case among paths of arbitrary fixed length."
+
+  - type: paper
+    title: "Perfect coloring and linearly χ-bound P₆-free graphs"
+    authors: [S. A. Choudum, T. Karthick, M. A. Shalu]
+    id: "doi:10.1002/jgt.20212"
+    location: "Journal of Graph Theory 54(4) (2007), 293–306"
+    relationship: background
+    note: "Cited in §1 in connection with the separate integral coloring problem."
+
+  - type: paper
+    title: "Erdős–Hajnal for graphs with no 5-hole"
+    authors: [M. Chudnovsky, A. Scott, P. Seymour, S. Spirkl]
+    id: "doi:10.1112/plms.12504"
+    location: "Proceedings of the London Mathematical Society 126(3) (2023), 997–1014"
+    relationship: background
+    note: "The paper contrasts positivity for the five-cycle with the sharp path exponent."
+
+  - type: paper
+    title: "Coloring P₅-free graphs with at most ω² colors"
+    authors: [Qian Peng, Peiwei Wu]
+    id: "doi:10.5281/zenodo.25704293"
+    location: "Zenodo v1.1.0, 28 December 2026, Theorem 1.1 and Corollary 1.2"
+    relationship: background
+    note: >-
+      Separate work on integral multicoloring with prescribed lists for
+      integer weights and on ordinary χ. Its introduction cites Wu and
+      Peng's fractional result and row lemma. It supplies no premise here.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25694498"
+    relationship: builds-on
+    note: >-
+      The authors' companion archive p5-erdos-hajnal-lean4-v101.tar.gz is
+      the source of the PFive proof library. This project retains all 15 proof
+      modules unchanged and adds a self-contained statement module and a
+      public re-export of the proofs. It omits the non-module command files
+      Audit.lean and Statements.lean. The archive's TeX digest refers to
+      v1.0.0 (doi:10.5281/zenodo.25693308). The six numbered statements
+      are identical in the v1.0.1 manuscript used here.
+  - id: "doi:10.5281/zenodo.25704293"
+    relationship: other
+    note: >-
+      The separate integral coloring companion PFive-Lean4-verified.tar.gz
+      also uses the namespace PFive. The statements row_modules, ramsey
+      and free_iff agree, and Bounds.lean is shared verbatim. Its sharp
+      concerns ordinary χ. Here sharp concerns the Erdős–Hajnal exponent,
+      the example family and two ratios involving order and fractional cost.
+      The projects have separate import graphs and comparison configurations.
+
+status:
+  scope: >-
+    All six numbered results and three supporting statements are selected.
+    The proof counts cover PFive and PFiveSolution. Only PFiveChallenge
+    contains placeholders, one per selected theorem. All definitions have
+    values. The proof takes no external graph, probability or transport
+    theorem as a hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: >-
+        Peiwei Wu and Qian Peng directed the research and proof strategy
+        and reviewed and revised the manuscript and formalization scope.
+    - method: agent
+      tool_setup: >-
+        The preprint credits Antigravity and Codex with proof exploration,
+        Lean 4 formalization, verification scripts and manuscript drafting.
+        The release does not specify model versions.
+    - method: agent
+      tool_setup: >-
+        Codex prepared the comparison files and documentation. A subsequent
+        Codex audit checked the source versions, statements, definitions,
+        proof account and metadata using the manuscript, Python and Git.
+  notes: >-
+    The companion records a strict build and independent checks of the
+    original proof export. The later Colab check of the Challenge and
+    Solution is recorded separately under review.
+
+fidelity:
+  divergences: >-
+    The coloring and order bounds require a finite simple graph G with
+    no induced P₅. Testing only the complement fails even for the unit
+    inequality.
+    The true flag in the exponent reindexes log ratios by complementation,
+    which preserves order and maximum homogeneous size. Lemma 2.1 and
+    Lemma 3.1 apply on induced subsets. The proofs use squared shortfalls,
+    one-module contraction and a specialized Boolean local lemma with
+    different intermediate estimates. The graph parameters are unchanged.
+    Theorem 1.2 uses one witness for both strict inequalities at each d
+    and threshold, as in the manuscript proof. The comparison excludes
+    ordinary and integral list coloring, a 256k·2^k bound in place of
+    512k·2^k on homogeneous size, the C₅ discussion and exponent, the
+    general conjecture, and the verify.py census, tables and certificate
+    tests through order seven and on additional examples. Induced C₅
+    subgraphs are allowed. Novelty and priority are unknown.
+
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors report reviewing the manuscript and formalization scope.
+    Codex compared all nine declarations with v1.0.1 and checked the
+    15 proof modules against its Lean archive. The project reports a
+    2026-12-28 Colab High-RAM Linux PASS for lake --wfail build, the
+    separate PFiveChallenge build and the 6-kernel Comparator run
+    (lake comparator --inadvisably-no-sandbox --config comparator.json
+    --paranoid, exit 0). The Solution had zero sorry and used only the
+    permitted axioms propext, Quot.sound and Classical.choice. This is
+    project verification. No independent human peer review, Palomar
+    submission, approval or registration is claimed.
+
+alignment:
+  namespace: PFive
+  statements:
+    - source: "Theorem 1.1, main.tex 64–75"
+      lean: PFive.coloring
+      module: PFive.Color
+      status: proved
+      note: "For each nonnegative real b, one nonnegative real weighting of stable sets covers every bᵥ² at cost ≤ ω_b(G)². The weighted inequality allows every nonnegative real a."
+    - source: "Theorem 1.2, main.tex 83–98"
+      lean: PFive.sharp
+      module: PFive.Sharp
+      status: proved
+      note: "Both log-ratio infima (order ≥ 2) equal 1/3. Each k ≥ 12 gives order 256k·2^(3k) and h ≤ 512k·2^k. For each real 0 ≤ d < 2 and real B, one nonempty P₅-free graph exceeds B in both ratios."
+    - source: "Lemma 2.1, main.tex 149–163"
+      lean: PFive.allocation
+      module: PFive.Allocation
+      status: proved
+      note: "The row conditions hold on s. Taking s to be the whole vertex set gives the paper's statement."
+    - source: "Lemma 2.2, main.tex 174–187"
+      lean: PFive.divisible
+      module: PFive.Flow
+      status: proved
+      note: "Arbitrary finite recipient and supplier types, nonnegative real data and all Hall cuts."
+    - source: "Lemma 3.1, main.tex 303–309, 319–322"
+      lean: PFive.row_modules
+      module: PFive.Graph
+      status: proved
+      note: "The component root lies in both rows. The clique indices may coincide."
+    - source: "Lemma 4.1, main.tex 428–432"
+      lean: PFive.ramsey
+      module: PFive.Ramsey
+      status: proved
+      note: "All k ≥ 12, clique size at most two and a strict bound on every stable set."
+    - source: "Induced subgraph convention, main.tex 49–53"
+      lean: PFive.free_iff
+      module: PFive
+      status: proved
+      note: "The edge pattern forces five distinct vertices, even without a finite ambient type."
+    - source: "Unit weights, main.tex 77–82"
+      lean: PFive.unit_bound
+      module: PFive.Examples
+      status: proved
+      note: "The first inequality gives the order bound. The cubic consequence is used in the exponent proof."
+    - source: "Fractional minimum, main.tex 59–62, 77"
+      lean: PFive.min_cost
+      module: PFive.Sharp
+      status: proved
+      note: "For each graph in the class a unit-demand coloring attains the infimum, which is at most ω(G)²."
