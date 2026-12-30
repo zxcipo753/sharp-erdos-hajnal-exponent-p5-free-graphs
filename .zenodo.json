@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "language": "eng",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>Every finite simple graph G with no induced five-vertex path satisfies |V(G)| ≤ α(G)ω(G)². More generally, for any nonnegative real vertex weights b, we construct a fractional coloring that covers the square of each vertex weight at total cost at most the square of the maximum clique weight. The construction uses an allocation lemma for modules to split the weights among ordered pairs of vertices of a maximum-weight clique.</p><p>Every such graph of order n ≥ 1 has a clique or stable set of size at least n<sup>1/3</sup>. Stable blow-ups of complements of triangle-free graphs show that this exponent is optimal for the five-vertex path and its complement. The quadratic power in the fractional chromatic bound is also optimal.</p><p>This release includes an end-to-end verified Lean 4 formalization archive (p5-erdos-hajnal-lean4-v101.tar.gz) covering all six numbered statements of the paper unconditionally with standard axioms only (19,010 exported declarations verified by leanchecker and nanoda_bin).</p>",
+  "description": "<p>Every finite simple graph G with no induced five-vertex path satisfies |V(G)| ≤ α(G)ω(G)². More generally, for any nonnegative real vertex weights b, we construct a fractional coloring that covers the square of each vertex weight at total cost at most the square of the maximum clique weight. The construction uses an allocation lemma for modules to split the weights among ordered pairs of vertices of a maximum-weight clique.</p><p>Every such graph of order n ≥ 1 has a clique or stable set of size at least n<sup>1/3</sup>. Stable blow-ups of complements of triangle-free graphs show that this exponent is optimal for the five-vertex path and its complement. The quadratic power in the fractional chromatic bound is also optimal.</p><p>The revision characterizes the coverages that can be prescribed on one maximum-weight clique, strengthens the weighted inequality and identifies its equality cases. It also sharpens the finite examples. A product argument recovers the weighted inequality from the exponent. The Lean 4 archive covers the six unchanged numbered statements with the original constants. The additional results are proved in the manuscript.</p><p>Corresponding author — Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
   "keywords": [
     "Erdős–Hajnal conjecture",
     "P5-free graphs",

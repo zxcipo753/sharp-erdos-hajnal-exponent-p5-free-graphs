@@ -306,45 +306,69 @@ class Certificates:
         g = self.g
         h = sum(1 << i for i, x in enumerate(b) if x)
         w, q = max((sum_on(b, s), s) for s in self.cl(h))
-        iso = [v for v in bits(h) if not (g[v] & h)]
-        ans = defaultdict(Q)
-        if iso:
-            u = iso[0]
-            a = list(b)
-            a[u] = Z
-            for s, x in self.color(a).items():
-                ans[s | (1 << u)] += x
-            ans[1 << u] += w*w - sum(ans.values())
-        elif h:
-            ids = list(bits(q))
-            for i in ids:
-                row = h & ~g[i]
-                assert row != h
-                labels = [(row & ~g[j], b[j]) for j in ids]
-                columns = self.allocate(row, b, labels)
-                for v in bits(row):
-                    r = q & ~g[v]
-                    sv = sum_on(b, r)
-                    assert sv >= b[v]
-                    cost = sum(col[v]**2/b[j] for j, col in zip(ids, columns))
-                    err = sum((col[v]-b[j]*b[v]/sv)**2/b[j]
-                              for j, col in zip(ids, columns) if r >> j & 1)
-                    assert cost - b[v]**2/sv == err >= 0
-                for j, col in zip(ids, columns):
-                    if any(col):
-                        for s, x in self.color(col).items():
-                            ans[s] += x*b[i]/b[j]
-        ans = {s: x for s, x in ans.items() if x}
-        check_color(g, b, ans, w)
+        target = tuple(b[v]*w if q >> v & 1 else Z for v in range(len(g)))
+        ans = self.at_clique(b, q, target)
         self.mem[b] = ans
         stats["certificates"] += 1
+        return ans
+
+    def at_clique(self, b, q, target):
+        """Exact coverages target on the specified maximum-weight clique."""
+        b, target = tuple(map(Q, b)), tuple(map(Q, target))
+        g = self.g
+        assert clique(g, q) and len(b) == len(target) == len(g)
+        assert all(x >= 0 for x in b + target)
+        w = sum_on(b, q)
+        assert w == max(sum_on(b, s) for s in self.cl(self.h))
+        assert all(target[i] >= b[i]**2 for i in bits(q))
+        assert all(sum_on(target, s) <= w*w-sum_on(b, q ^ s)**2 for s in subs(q))
+        h = sum(1 << i for i, x in enumerate(b) if x)
+        ids = list(bits(q & h))
+        pairs = list(product(ids, repeat=2))
+        caps = [b[i]*b[j] for i, j in pairs]
+        can = [(1 << ids.index(i)) | (1 << ids.index(j)) for i, j in pairs]
+        ship = ships([target[i] for i in ids], caps, can)
+        assert ship is not None
+        ans = defaultdict(Q)
+        for ii, i in enumerate(ids):
+            row = (h & ~q) & ~g[i]
+            assert row != h
+            labels = [(row & ~g[j], b[j]) for j in ids]
+            columns = self.allocate(row, b, labels)
+            for v in bits(row):
+                r = (q & h) & ~g[v]
+                sv = sum_on(b, r)
+                assert sv >= b[v]
+                cost = sum(col[v]**2/b[j] for j, col in zip(ids, columns))
+                err = sum((col[v]-b[j]*b[v]/sv)**2/b[j]
+                          for j, col in zip(ids, columns) if r >> j & 1)
+                assert cost - b[v]**2/sv == err >= 0
+            for jj, (j, col) in enumerate(zip(ids, columns)):
+                index = ii*len(ids)+jj
+                assert pairs[index] == (i, j)
+                cert = dict(self.color(col)) if any(col) else {}
+                cert[0] = b[j]**2-sum(cert.values(), Z)
+                assert cert[0] >= 0
+                unshipped = caps[index]-sum(r[index] for r in ship)
+                assert unshipped >= 0
+                for s, x in cert.items():
+                    ans[s] += x*unshipped/b[j]**2
+                    assert not (s & (g[i] | g[j] | q))
+                    for u in bits(can[index]):
+                        # Scale by b_i/b_j and split in the shipped proportions.
+                        ans[s | (1 << ids[u])] += x*ship[u][index]/b[j]**2
+        ans = {s: x for s, x in ans.items() if x}
+        check_color(g, b, ans, w)
+        assert sum(ans.values(), Z) == w*w
+        for i in bits(q):
+            assert sum((x for s, x in ans.items() if s >> i & 1), Z) == target[i]
         return ans
 
 
 def check_color(g, b, cert, w):
     # Verify from the final list of sets alone. No allocation data needed.
     for s, x in cert.items():
-        assert 0 < s <= full(g) and x > 0 and isinstance(x, Q) and stable(g, s)
+        assert 0 <= s <= full(g) and x > 0 and isinstance(x, Q) and stable(g, s)
         assert all(b[v] > 0 for v in bits(s))
     assert sum(cert.values(), Z) <= w*w
     assert all(sum(x for s, x in cert.items() if s >> v & 1) >= d*d
@@ -375,6 +399,37 @@ def positive_extremes(g):
     return out
 
 
+def check_refinement(g):
+    # Test the refined inequality for every maximizing clique on sample
+    # weights. Check the equality criterion for (1) separately.
+    n = len(g)
+    weights = {(Q(1),)*n, (Z,)*n,
+               tuple(Q(i % 3, 2) for i in range(n)),
+               tuple(Q(1+i % 4, 1+i % 3) for i in range(n))}
+    h = full(g)
+    cliques = [s for s in subs(h) if clique(g, s)]
+    independent = [s for s in subs(h) if stable(g, s)]
+    for b in sorted(weights):
+        totals = {s: sum_on(b, s) for s in cliques}
+        w = max(totals.values())
+        for a in sorted(weights):
+            alpha = max(sum_on(a, s) for s in independent)
+            rhs = alpha*w*w
+            d = sum(1 << v for v in range(n) if a[v]*b[v])
+            lhs = sum((x*y*y for x, y in zip(a, b)), Z)
+            equal = (not rhs or (stable(g, d) and sum_on(a, d) == alpha
+                                 and all(b[v] == w for v in bits(d))))
+            assert (lhs == rhs) == equal
+            for q, weight in totals.items():
+                if weight != w:
+                    continue
+                outside = sum((a[v]*b[v]**2 for v in bits(h ^ q)), Z)
+                inside = sum((b[i]*b[j]*max(a[i], a[j])
+                              for i, j in product(bits(q), repeat=2)), Z)
+                assert lhs <= outside + inside <= rhs
+                stats["refinements"] += 1
+
+
 def check_census():
     print("n  types  P5-free  full-support vertex pairs", flush=True)
     expected_free = (1, 1, 2, 4, 11, 33, 136, 685)
@@ -387,6 +442,7 @@ def check_census():
             if not ok:
                 continue
             paths += 1
+            check_refinement(g)
             if not n:
                 continue
             # A zero in either weight permits deletion in the weighted inequality.
@@ -551,6 +607,23 @@ def check_constants():
         assert r*(r-1)*n*2*p**3+Q(1, 8) <= k*r
         assert p*r*(r-1)/2 >= 12*k*r
         assert n*r == scale*k*2**(3*k) and 2*r == 512*k*2**k
+    # The stronger construction uses M = 4m and t = 8kM.
+    # At k=1 a single edge suffices. For k>=2 use 2k <= 2^k and t>=64.
+    assert Q(3, 4)**64 < Q(1, 16)
+    assert sum(Q(7, 10)**j/factorial(j) for j in range(4)) > 2
+    assert Q(7, 10)+Q(1, 4) == Q(19, 20) and Q(64, 20) >= 1+Q(1, 8)
+    for k in (1, 2, 3, 7, 11, 12, 60, 255):
+        m = 1 << k
+        M = 4*m
+        L, t, p = M*M, 8*k*M, Q(1, 4*M)
+        assert 64 <= t <= L and t == 32*k*m and L*(t//2) == 256*k*m**3
+        if k == 1:
+            assert t == L
+            continue
+        assert Q(3*L, t*m) == Q(3, 2*k) <= Q(3, 4)
+        assert 6*L*p**3 == Q(3, 32*M) and 6*L*p**3+Q(1, 16) < Q(1, 2)
+        assert 4*(t*(t-1)//2)*L*p**3 <= Q(t*t, 32*M) == Q(k*t, 4)
+        assert p*t*(t-1)/2 == k*t-k >= Q(19*k*t, 20)+Q(1, 8)
     print("Local lemma estimates and example sizes passed.")
 
 
@@ -578,6 +651,46 @@ def check_boundary_and_blowup():
     print("Three stable blow-ups and 43 boundary cases passed.")
 
 
+def check_prescriptions():
+    # For each subset S of the chosen clique, add an independent
+    # witness with neighborhood S and weight b(Q-S). Test all integral
+    # targets between the vertex demands and W^2 in total, then scale.
+    yes = no = slack = 0
+    for raw in ((), (0,), (1,), (1, 2), (1, 1, 1), (1, 2, 0), (1, 2, 2)):
+        n, q = len(raw), (1 << len(raw))-1
+        sets = list(subs(q))
+        edges = list(combinations(range(n), 2))
+        for j, s in enumerate(sets, n):
+            edges.extend((j, i) for i in bits(s))
+        g = graph(n+len(sets), edges)
+        assert free5(g)
+        eng = Certificates(g)
+        b = tuple(Q(x, 3) for x in raw)
+        b += tuple(sum_on(b, q ^ s) for s in sets)
+        w = sum(raw)
+        pairs = list(product(range(n), repeat=2))
+        caps = [raw[i]*raw[j] for i, j in pairs]
+        can = [(1 << i) | (1 << j) for i, j in pairs]
+        for t in product(*(range(x*x, w*w+1) for x in raw)):
+            if sum(t) > w*w:
+                continue
+            good = all(sum_on(t, s)+sum_on(raw, q ^ s)**2 <= w*w for s in sets)
+            assert (ships(t, caps, can) is not None) == good
+            if not good:
+                no += 1
+                continue
+            target = tuple(Q(x, 9) for x in t)+(Z,)*len(sets)
+            cert = eng.at_clique(b, q, target)
+            for v, s in enumerate(sets, n):
+                assert all(not (I >> v & 1) or not I & s for I in cert)
+            assert sum((x for I, x in cert.items() if not (I & q)), Z) == Q(w*w-sum(t), 9)
+            yes += 1
+            slack += sum(t) < w*w
+    assert yes > slack > 0 and no
+    print("Clique prescriptions on split graphs:", yes, "feasible,", slack,
+          "with slack,", no, "excluded by cuts.")
+
+
 if __name__ == "__main__":
     check_interfaces()
     check_path_step()
@@ -588,4 +701,5 @@ if __name__ == "__main__":
     assert stats["outer"] == 1754
     check_larger()
     check_boundary_and_blowup()
+    check_prescriptions()
     print("Exact arithmetic checks passed.", dict(stats))

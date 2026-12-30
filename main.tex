@@ -27,15 +27,15 @@
 \maketitle
 
 \begin{abstract}
-Every graph $G$ with no induced five-vertex path satisfies
-$|V(G)|\le \alpha(G)\omega(G)^2$. More generally, for nonnegative real
-vertex weights $b$, we construct a fractional coloring covering $b_v^2$
-at each vertex $v$ at a total cost of at most the square of the maximum
-clique weight. The proof splits the weights among the nonneighbors of
-each vertex in a fixed maximum-weight clique. A lemma on modules makes
-these choices compatible on every clique. Stable blow-ups of complements
-of triangle-free graphs show that the resulting \eh{} exponent $1/3$
-is best possible.
+Every $n$-vertex graph $G$ with no induced five-vertex path satisfies
+$n\le\alpha(G)\omega(G)^2$. Thus $G$ has a clique or stable set of size
+at least $n^{1/3}$, and stable blow-ups of complements of triangle-free
+graphs show that the exponent is best possible. For arbitrary nonnegative
+real vertex weights $b$, we construct a fractional coloring covering
+$b_v^2$ at each $v$ at cost at most the square of the maximum clique
+weight. The construction splits demands over pairs of missed clique
+vertices. It also determines which coverages on a maximum-weight clique
+can be guaranteed from its weights alone.
 \end{abstract}
 
 \section{Introduction}
@@ -85,7 +85,7 @@ Thus $h(G)\ge n^{1/3}$ for every order $n\ge1$. For $|H|\ge3$, define
  c_*(H)=\inf_{\substack{G\ \text{$H$-free}\\ |G|\ge2}}
                   \frac{\log h(G)}{\log |G|}.
 \]
-The \eh{} conjecture \cite{EH} asks for positivity for every such $H$.
+Erd\H{o}s and Hajnal \cite{EH} asked whether $c_*(H)>0$ for every such $H$.
 
 \begin{theorem}\label{thm:sharp}
 We have $c_*(P_5)=c_*(\overline{P_5})=1/3$.
@@ -98,38 +98,42 @@ and $\chi_f(G)/\omega(G)^d$ are unbounded on nonempty $P_5$-free graphs.
 \end{theorem}
 
 \paragraph{Previous bounds.}
-Nguyen \cite[Theorems 1.4 and 1.7]{fractional} proved that
-$|G|\le\alpha(G)\omega(G)^d$ and $\chi_f(G)\le\omega(G)^d$ for
-some absolute $d$. Immediately after his Theorem 1.4 he proposed
-$d=2$ as the optimal power, pointing to complements of triangle-free
-Ramsey graphs. Equation~\eqref{eq:unit} gives this power with constant
-one. The constant in \eqref{eq:weighted} is attained on a single
-vertex. Nguyen also proved polynomial bounds for the ordinary chromatic
-number of $P_5$-free graphs \cite[Theorem 1.3]{integral} and the
-\eh{} property for every fixed path \cite[Theorem 1.2]{paths}.
+Nguyen \cite[Theorems 1.4 and 1.7]{fractional} proved
+$|G|\le\alpha(G)\omega(G)^d$ and $\chi_f(G)\le\omega(G)^d$
+for some absolute $d$. After Theorem 1.4 he suggested that $d=2$
+might suffice and noted the obstruction from complements of triangle-free
+Ramsey graphs. We obtain this power with constant one. Nguyen also
+proved a polynomial bound for ordinary coloring \cite[Theorem 1.3]{integral}
+and the \eh{} property for every fixed path \cite[Theorem 1.2]{paths}.
+For the five-cycle, Chudnovsky, Scott, Seymour and Spirkl \cite{CSSS}
+proved positivity of $c_*(C_5)$.
 
-Chen, Wu and Xu \cite[Theorem 1.2]{CWX} proved a weighted integral
-bound for graphs excluding both $P_5$ and $C_5$. Given nonnegative
-integer demands $w_v$, they assign $w_v$ colors to each $v$, disjoint
-on adjacent vertices, using at most $\omega_{\sqrt w}(G)^2$ colors.
-Taking $b_v=\sqrt{w_v}$ in Theorem~\ref{thm:color} gives the same
-bound on fractional cost while allowing induced five-cycles and
-arbitrary nonnegative real demands. A quadratic bound on the ordinary
-chromatic number of all $P_5$-free graphs remains open
-\cite{CWX,CKS}. So do the exact value of $c_*(C_5)$, known to be
-positive by Chudnovsky, Scott, Seymour and Spirkl \cite{CSSS},
-and the general \eh{} conjecture.
+Chen, Wu and Xu \cite[Theorem 1.2]{CWX} proved an integral bound
+for graphs excluding both $P_5$ and $C_5$. For nonnegative integer demands $b_v^2$
+they use at most $\omega_b(G)^2$ colors, disjointly on edges.
+Theorem~\ref{thm:color} allows five-cycles and real demands in the
+fractional problem.
 
-\paragraph{The role of the weights.}
-Fix a maximum-weight clique $Q$. Each vertex $v$ can replace the
-vertices of $Q$ that it misses, so their total weight is at least $b_v$.
-We use the missed vertices twice. For each missed $i$ we split
-$b_v$ among all missed $j$, keeping the weight assigned to $j$ on
-any clique at most $b_j$. We then color recursively for each ordered
-pair $(i,j)$. Splitting a weight can decrease its sum of squares.
-Repeating the split for every $i$ recovers precisely the factor lost
-in the Cauchy--Schwarz estimate. This is why the induction uses
-arbitrary real weights even for the unweighted conclusion.
+For nonnegative integer $b$, Peng and Wu \cite[Theorem 1.1]{PW} assign each
+vertex $b_v^2$ distinct colors from prescribed lists within a common
+palette of $\omega_b(G)^2$ ordered pairs, disjointly on edges.
+Unit weights give the ordinary bound conjectured in \cite{CKS},
+stated as \cite[Conjecture 1.2]{CWX}. This companion result also
+implies Theorem~\ref{thm:color}. For rational $b$, clear denominators
+by $D$ and give each color class mass $D^{-2}$. For real $b$, take
+a convergent subsequence of the colorings for rational approximations,
+using the bounded costs and finiteness of $\st(G)$.
+
+\paragraph{Two indices.}
+Our direct proof works one row at a time. Fix a maximum-weight
+clique $Q$. In the row of vertices missing $i\in Q$, split each demand
+$b_v$ among the vertices $j\in Q$ missed by $v$. A single split has
+to respect the budget $b_j$ on every clique. Modules let us pass just
+the largest unmet clique demand from each part to the next step.
+Squaring the pieces costs a factor in Cauchy--Schwarz. The same
+missed vertices index the rows containing $v$, so summing over rows
+recovers exactly that factor. Section~\ref{sec:converse} shows why
+even the sharp unweighted exponent forces the two-weight inequality.
 
 \section{Splitting weights over modules}\label{sec:allocation}
 
@@ -347,61 +351,52 @@ hold. Lemma~\ref{lem:path} is the only place in the coloring argument
 where we use the forbidden path.
 
 \begin{proof}[Proof of Theorem~\ref{thm:color}]
-We construct the coloring by induction on $|G|$. The empty graph
-has cost zero. Delete vertices of weight zero, since doing so
-preserves the maximum clique weight and they require no coverage.
-Stable sets in the remaining induced subgraph are still stable in
-$G$. If $u$ is isolated, color $G-u$ by induction and pad to cost
-$\omega_b(G)^2$ by giving any unused weight to the empty set. Insert
-$u$ into every stable set, including the padding set. Its coverage is
-then $\omega_b(G)^2\ge b_u^2$.
+We induct on $|G|$. If $W=\omega_b(G)=0$, all demands vanish.
+Otherwise fix any maximum-weight clique $Q$. Discard vertices of
+weight zero, including any in $Q$. They require no coverage, and the
+remaining clique still has weight $W$. We color outside $Q$ first.
 
-We may now assume $b>0$ and that every vertex has a neighbor. Choose a clique $Q$ of maximum $b$-weight $W=\omega_b(G)$.
-Each $B_i$ is a proper subset of $V(G)$, since it excludes the
-neighbors of $i$. For a clique $C$ let $U(C)=\bigcup_{v\in C}R(v)$.
-The sets $C$ and $Q\setminus U(C)$ are disjoint, since every
-vertex in $C\cap Q$ misses itself. Together they form a clique, so
-$b(C)+W-b(U(C))\le W$. Hence
+For a clique $C$ disjoint from $Q$ let $U(C)=\bigcup_{v\in C}R(v)$.
+Since $C\cup(Q\setminus U(C))$ is a clique, $b(C)+W-b(U(C))\le W$.
+In particular,
 \begin{equation}\label{eq:replace}
- b(C)\le b(U(C)),\qquad s_v:=b(R(v))\ge b_v>0 .
+ b(C)\le b(U(C)),\qquad s_v:=b(R(v))\ge b_v>0\quad(v\in V(G)\setminus Q).
 \end{equation}
 
-Fix $i\in Q$. Apply Lemma~\ref{lem:allocation} to $F=G[B_i]$ with
-demands $b_v$, labels $j\in Q$, budgets $b_j$ and supports
-$B_i\cap B_j$. Lemma~\ref{lem:path} supplies the module hypothesis.
-For any clique $C$ in the row, the labels with support meeting $C$
+Fix $i\in Q$ and put $A_i=B_i\setminus Q$. Apply
+Lemma~\ref{lem:allocation} on $G[A_i]$ with demands $b_v$, labels
+$j\in Q$, budgets $b_j$ and supports $A_i\cap A_j$.
+Lemma~\ref{lem:path} still applies after deleting the isolated
+vertex $i$ of its row. The labels meeting a clique $C$ in this row
 are precisely $U(C)$, so \eqref{eq:replace} gives \eqref{eq:cut}.
-Write $x^{ij}_v$ for the amount assigned to $j$ at $v$ in row $i$,
-extended by zero off its support. We have
+Extending each column $x^{ij}$ by zero off its support, we have
 \begin{equation}\label{eq:columns}
- \sum_{j\in R(v)}x^{ij}_v=b_v\quad(i\in R(v)),\qquad
- \omega_{x^{ij}}(G[B_i])\le b_j\quad(i,j\in Q).
+ \sum_{j\in R(v)}x^{ij}_v=b_v\quad(v\in A_i),\qquad
+ \omega_{x^{ij}}(G[A_i\cap A_j])\le b_j\quad(i,j\in Q).
 \end{equation}
 
 For each ordered pair $(i,j)\in Q^2$, including $i=j$, apply
-induction on $G[B_i]$ with weight vector $x^{ij}$. This gives coverage
-at least $(x^{ij}_v)^2$ at each vertex of the row at cost at most
-$b_j^2$. Multiply the coloring weights by $b_i/b_j$ and add the
-resulting weights on stable sets of $G$. The total cost is at most
-\[
-      \sum_{i,j\in Q}\frac{b_i}{b_j}b_j^2
-            =\sum_{i,j\in Q}b_i b_j=W^2 .
-\]
-For fixed $v$ and $i\in R(v)$, Cauchy--Schwarz and
-\eqref{eq:columns} give
+induction on $G[A_i\cap A_j]$ with weights $x^{ij}$. This graph
+omits $Q$, even when $i$ is isolated in $G$. Pad the cost to $b_j^2$
+with the empty set and multiply all masses by $b_i/b_j$.
+The pair now has mass $b_i b_j$, and the total mass is $W^2$.
+
+For $v\in V(G)\setminus Q$ and $i\in R(v)$, Cauchy--Schwarz gives
 \[
  b_v^2=\left(\sum_{j\in R(v)}x^{ij}_v\right)^2
          \le s_v\sum_{j\in R(v)}\frac{(x^{ij}_v)^2}{b_j}.
 \]
-The same set $R(v)$ indexes the rows containing $v$. Thus the total
-coverage at $v$ is at least
+The same set $R(v)$ indexes the rows containing $v$. Thus the coverage
+at $v$ is at least
 \[
  \sum_{i\in R(v)}b_i\sum_{j\in R(v)}\frac{(x^{ij}_v)^2}{b_j}
        \ \ge\ \sum_{i\in R(v)}b_i\frac{b_v^2}{s_v}
        \ =\ b_v^2 .
 \]
-This completes the induction. Finally, multiply the vertex coverages
-by $a_v\ge0$ and sum. Interchanging the finite sums gives
+Every stable set for $(i,j)$ can now take either endpoint. Insert
+$i$ throughout the pair, including in the padding. The coverage at
+$i\in Q$ is $b_i W\ge b_i^2$, completing the induction.
+Multiplying coverages by $a_v$ and summing gives
 \[
  \sum_{v\in V(G)}a_v b_v^2
     \le \sum_{I\in\st(G)}\lambda_I a(I)
@@ -409,6 +404,55 @@ by $a_v\ge0$ and sum. Interchanging the finite sums gives
     \le \alpha_a(G)\omega_b(G)^2 .\qedhere
 \]
 \end{proof}
+
+\paragraph{Prescribing clique coverages.}
+Fix the weights on a clique $Q$ and put $W=b(Q)$. Which exact
+coverages $t_i$ on $Q$ can we guarantee in every $P_5$-free graph
+in which $Q$ has maximum weight? At cost at most $W^2$, with
+coverage at least $b_v^2$ everywhere, the exact conditions are
+\[
+ t_i\ge b_i^2\quad(i\in Q),\qquad
+ t(S)\le W^2-b(Q\setminus S)^2\quad(S\subseteq Q).
+\]
+Indeed, pair $(i,j)$ can supply mass $b_i b_j$ to its endpoints.
+The supply available to $S$ is exactly the right side. Apply
+Lemma~\ref{lem:flow} with demands $t_i$. Split each pair's coloring
+in the shipped proportions, inserting the corresponding endpoint in
+each portion. Leave any unshipped mass without a clique vertex.
+Pairs of zero mass are unused, and the singleton upper bound forces
+$t_i=0$ if $b_i=0$.
+
+For necessity, add mutually nonadjacent vertices $v_S$ for all
+$S\subseteq Q$, with neighborhood $S$ and weight $b(Q\setminus S)$.
+The clique $Q$ remains maximum. This split graph is $P_5$-free
+since the first and last edges of an induced $P_5$ would each meet
+$Q$ and have no edge between them. The clique $S\cup\{v_S\}$
+needs mass at least $t(S)+b(Q\setminus S)^2$.
+
+The guarantee concerns one chosen clique. On $C_5$ with unit weights,
+coverage two at both ends of every edge would require total coverage
+ten, whereas cost four gives at most eight.
+
+\paragraph{Equality in the weighted bound.}
+Let $G$ be $P_5$-free. For any clique $Q$ of maximum $b$-weight $W$,
+insert the endpoint of larger $a$-weight in each pair, breaking ties
+arbitrarily. This gives
+\[
+ \sum_{v\in V(G)\setminus Q}a_v b_v^2+
+ \sum_{i,j\in Q}b_i b_j\max\{a_i,a_j\}\le\alpha_a(G)W^2 .
+\]
+The diagonal terms recover the contribution of $Q$ in
+\eqref{eq:weighted}. For unit weights we obtain the stronger bound
+$|G|\le(\alpha(G)-1)\omega(G)^2+\omega(G)$.
+
+If $\alpha_a(G)W=0$, both sides of \eqref{eq:weighted} vanish.
+Otherwise put $D=\{v:a_v b_v>0\}$. Equality in \eqref{eq:weighted}
+holds exactly when $D$ is stable, $a(D)=\alpha_a(G)$ and $b_v=W$
+throughout $D$. Indeed, on each component $H$ of $G[D]$ containing
+an edge, a maximum-weight clique has at least two vertices, so the
+off-diagonal terms give strict inequality. Sum over components using
+$\omega_b(H)\le W$ and $\sum_H\alpha_a(H)=\alpha_a(G[D])\le\alpha_a(G)$.
+For stable $D$ use $\sum_{v\in D}a_v b_v^2\le a(D)W^2$.
 
 \section{Sharpness}\label{sec:sharp}
 
@@ -422,8 +466,9 @@ For this purpose it suffices to have a triangle-free graph on $m^2$
 vertices with stability number $O(m\log m)$. This is the classical
 local lemma scale for the Ramsey lower bound \cite{Spencer}. Kim's
 theorem \cite{Kim} gives the stronger order $O(m\sqrt{\log m})$.
-We include the short probability argument with explicit parameters
-so that the examples in Theorem~\ref{thm:sharp} are self-contained.
+We give explicit estimates to keep Theorem~\ref{thm:sharp}
+self-contained. In fact, at the same orders we can replace $512$
+by $32$ and allow every integer $k\ge1$.
 
 \begin{lemma}\label{lem:ramsey}
 Let $k\ge12$ be an integer, $m=2^k$, $N=m^2$ and $r=256km$.
@@ -457,51 +502,56 @@ For the middle inequality, expose the avoidances in $S_1$ in order.
 Each factor conditions on fewer than $|S|$ events. If $S_1$ is empty,
 the denominator is one.
 
-Choose every possible edge on $N$ vertices independently with
-probability $p=1/(10m)$. We have $2\le r\le N$, since $256k\le2^k$
-at $k=12$ and the right side doubles with each increment of $k$.
-The bad events are triangles on specified triples and stable sets
-on specified $r$-sets. Give these events respectively the values
+We prove a stronger estimate. For any integer $k\ge1$ put
 \[
-                 x_\triangle=2p^3,\qquad x_I=N^{-2r}.
+   m=2^k,\qquad M=4m,\qquad L=M^2,\qquad t=8kM .
 \]
-The sum of the values of all stable-set events is at most
-$N^r x_I=N^{-r}\le1/16$.
+We construct a triangle-free graph on $L$ vertices with stability
+number less than $t$. This implies the lemma by restriction to $m^2$
+vertices, since $t=32km$. We have $t\le L$ by $2k\le2^k$.
+For $k=1$ a single edge and $L-2$ isolated vertices suffice as $t=L$.
 
-Each edge belongs to at most $N$ possible triangles. For a triangle
-event $A$ the sum of the values of its neighbors is at most
-$3N\cdot 2p^3+1/16=6/(1000m)+1/16<1/2$. The product in
-\eqref{eq:lll} is at least one minus this sum, so the right side is
-at least $p^3=\Pr(A)$.
+For $k\ge2$ choose edges independently with probability $p=1/(4M)$.
+The events to avoid are triangles on triples and stable sets on
+$t$-sets. Assign them $x_\triangle=2p^3$ and $x_I=m^{-t}$,
+respectively. By the binomial theorem,
+$\binom Lt(t/L)^t\le(1+t/L)^L\le e^t$, so
+\[
+ \binom Lt x_I\le\left(\frac{eL}{tm}\right)^t
+   =\left(\frac{e}{2k}\right)^t\le(3/4)^t<1/16 .
+\]
+Each edge lies in at most $L$ triangles. For a triangle event
+the sum of the neighboring values is at most
+$6Lp^3+1/16=3/(32M)+1/16<1/2$. The product in \eqref{eq:lll}
+is at least one minus this sum, giving the required bound $p^3$.
 
-A stable-set event $A$ shares variables with at most
-$\binom r2 N$ triangle events. Thus
+For a stable-set event $A$, count at most $L$ triangles per pair to get
 \[
  2\sum_{B\in D(A)}x_B
-   \le 2\binom r2 N\cdot 2p^3+\frac18
-   \le \frac{2r^2}{1000m}+\frac18
-   =\frac{512}{1000}kr+\frac18
-   \le kr .
+ \le 4\binom t2 Lp^3+1/8
+ \le t^2/(32M)+1/8=kt/4+1/8 .
 \]
-Every $x_B$ lies in $[0,1/2]$, where $1-x\ge e^{-2x}$ by
-differentiating $\log(1-x)+2x$. The product in \eqref{eq:lll} is
-at least $e^{-kr}$. Since $x_I=2^{-4kr}\ge e^{-4kr}$, the right
-side is at least $e^{-5kr}$. On the other hand, $r-1\ge240km$, so
+As $1-x\ge e^{-2x}$ for $0\le x\le1/2$, the right side of
+\eqref{eq:lll} is at least $\exp(-19kt/20-1/8)$.
+Here $\log 2<7/10$ by the first four terms of the exponential series.
+On the other hand,
 \[
- \Pr(A)=(1-p)^{\binom r2}\le e^{-r(r-1)/(20m)}
-                                  \le e^{-12kr}.
+ \Pr(A)=(1-p)^{t(t-1)/2}\le\exp(-t(t-1)/(8M))=\exp(-kt+k).
 \]
-This verifies \eqref{eq:lll} and proves the lemma.
+Since $t\ge64$, we have $kt/20\ge k+1/8$.
+This proves \eqref{eq:lll} and hence the estimate.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:sharp}]
-Use the parameters of Lemma~\ref{lem:ramsey} and set $F=\overline T$.
-Then $\alpha(F)\le2$ and $\omega(F)<r$. An induced $P_5$ would give a stable
-triple in positions $1,3,5$, so $F$ is $P_5$-free.
+Use the graph on $L$ vertices just constructed and let $F$ be
+its complement. Then $\alpha(F)\le2$ and $\omega(F)<t$.
+An induced $P_5$ would give a stable triple in positions $1,3,5$,
+so $F$ is $P_5$-free.
 
-Replace each vertex of $F$ by a stable set of size $r$. Make two
-distinct parts complete to one another if the corresponding vertices
-are adjacent in $F$, and anticomplete otherwise. Call the graph $G_k$.
+Replace each vertex of $F$ by a stable set of size $t/2$.
+Make two distinct parts complete to one another if the corresponding
+vertices are adjacent in $F$, and anticomplete otherwise.
+Call the graph $G_k$.
 Two vertices from one part have identical open neighborhoods in every
 induced subgraph containing both. In $P_5$ the open neighborhoods
 \[
@@ -513,29 +563,103 @@ to one in $F$.
 
 A clique uses at most one vertex per part, and a stable set projects
 to a stable set and may fill each part it meets. Hence
-$\omega(G_k)=\omega(F)$ and $\alpha(G_k)=r\alpha(F)$. In particular,
+$\omega(G_k)=\omega(F)$ and $\alpha(G_k)=(t/2)\alpha(F)$. Thus
 \[
-       |G_k|=Nr=256k\,2^{3k},\qquad
-       h(G_k)\le2r=512k\,2^k .
+        |G_k|=Lt/2=256k\,2^{3k},\qquad h(G_k)\le t=32k\,2^k .
 \]
-For every $\varepsilon>0$ we obtain
-\[
- \frac{h(G_k)}{|G_k|^{1/3+\varepsilon}}
- \le 2(256k)^{2/3-\varepsilon}2^{-3\varepsilon k}\longrightarrow0 .
-\]
-No larger power holds even asymptotically with a fixed positive prefactor.
-Together with \eqref{eq:unit} this
-gives $c_*(P_5)=1/3$. Complementation preserves $h$ and exchanges
-the two forbidden graphs, proving the equality for $\overline{P_5}$.
+For every $\varepsilon>0$ this gives
+$h(G_k)/|G_k|^{1/3+\varepsilon}\to0$, since exponential growth
+dominates any fixed power of $k$. Together with \eqref{eq:unit}
+this proves $c_*(P_5)=1/3$. Complementation preserves $h$ and
+exchanges the two forbidden graphs.
 
-Finally, before the blow-up, for $0\le d<2$ we have
+Before the blow-up, for every fixed $0\le d<2$,
 \[
- \frac{\alpha(F)\omega(F)^d}{|F|}
-      \le 2(256k)^d\,2^{-(2-d)k}\longrightarrow0 .
+  \alpha(F)\omega(F)^d/|F|
+  \le ((32k)^d/8)\,2^{-(2-d)k}\longrightarrow0 .
 \]
 Summing unit coverages gives $\chi_f(F)\ge |F|/\alpha(F)$, proving
 both unboundedness assertions.
 \end{proof}
+
+The exponent does not specify the optimal logarithmic factor.
+For instance, Kim's bound \cite{Kim} gives a triangle-free graph
+on $N$ vertices with stability number $O(\sqrt{N\log N})$.
+In its complement take stable parts of size $\sqrt{N\log N}$ rounded up.
+This gives $h(G)=O((n\log n)^{1/3})$
+for the resulting orders $n$. Consecutive orders have ratio tending
+to one, so taking induced subgraphs gives the same upper bound for
+every sufficiently large $n$.
+
+\section{Recovering the weights from the exponent}\label{sec:converse}
+
+There is a converse to the passage from \eqref{eq:weighted} to the
+exponent. In a lexicographic product $G[H]$ each vertex of $G$ is
+replaced by a copy of $H$, with edges between copies as in the
+blow-up above. The quantities $|G|$, $\alpha(G)$ and $\omega(G)$
+are multiplicative, by projection to the first factor and taking
+optimal sets in the selected copies.
+
+\paragraph{A product criterion.}
+Let $C$ be a class closed under induced subgraphs and
+lexicographic products, containing both graphs on two vertices.
+For a real $s>0$, the bound $|G|\le h(G)^s$ throughout $C$
+is equivalent to the existence of a \emph{common} pair $p,d\ge1$,
+$p+d=s$, such that for every $G\in C$ and all $a,b\ge0$,
+\[
+          \sum_v a_v^p b_v^d\le\alpha_a(G)^p\omega_b(G)^d .
+\]
+
+One direction follows by taking unit weights. For the other,
+associate to each nonempty $G\in C$ the closed interval of
+$u\in[0,s]$ where
+\[
+ f_G(u)=u\log\alpha(G)+(s-u)\log\omega(G)-\log|G|\ge0 .
+\]
+It is nonempty by the bound on $h$. If two such intervals were
+disjoint, one affine function would be decreasing and the other
+increasing. A positive linear combination cancelling their slopes
+would be negative everywhere, as seen at any point in the gap.
+By compactness of $[0,s]$ we can perturb the coefficients to positive rationals
+and clear denominators. But $r f_G+t f_H$ for positive integers $r,t$
+is the function of a product of $r$ copies of $G$ and $t$ copies of
+$H$, a contradiction. The intervals intersect pairwise and hence share
+a point $p$ by compactness.
+Testing the edgeless graph and the complete graph of order two gives
+$p\ge1$ and $d:=s-p\ge1$, respectively.
+
+Normalize $\alpha_a(G)=\omega_b(G)=1$, the case of a zero maximum
+being immediate. For each integer $m\ge1$, give every word in the
+$m$-fold lexicographic power of $G$ the two products of its letter weights. The two weighted
+maxima remain one by the same projection argument. Partition the words
+by letter counts into at most $(m+1)^{|G|}$ classes. On a class inducing
+$F$ the two product weights are constant, say $A,B$. Hence
+$A\alpha(F),B\omega(F)\le1$. The interval inequality for $F$ gives
+$|F|A^pB^d\le1$. Summing over classes gives
+\[
+         \left(\sum_v a_v^p b_v^d\right)^m\le(m+1)^{|G|}.
+\]
+Take $m$-th roots and let $m$ tend to infinity.
+
+\paragraph{The five-vertex path.}
+The $P_5$-free class is closed under these products. Indeed, a
+nonempty proper module of a path has an outside neighbor and so has size
+at most two. In $P_5$ no two vertices have the same neighbors outside
+the pair. Each copy meets an induced path in a module of that path.
+Thus an induced $P_5$ lies in one copy or projects injectively.
+For $s=3$ the graphs $F$ before the blow-up in Section~\ref{sec:sharp}
+force $d\ge2$, since $\alpha(F)\le2$ and $|F|/\omega(F)^d$ is
+unbounded for $d<2$. Hence $p=1$, $d=2$.
+
+Finally \eqref{eq:weighted} recovers the coloring. For $W=\omega_b(G)>0$
+put $x_v=b_v^2/W^2$. If $x$ were outside the convex hull of the
+stable-set indicators, let $y$ be its nearest point there. We have
+$y\le x$ coordinatewise, since any coordinate can be decreased towards
+zero by deleting that vertex from some fraction of the sets.
+With $a=x-y\ge0$, minimizing distance along segments from $y$ gives
+$a\cdot z\le a\cdot y<a\cdot x$ for every point $z$ of the hull,
+contrary to \eqref{eq:weighted}. A convex combination for $x$ scaled
+by $W^2$ gives the required coloring.
 
 \section*{Finite verification}
 
@@ -560,13 +684,18 @@ of these computations.
 
 \subsection*{Formalization}
 
-An accompanying Lean~4 formalization archive (\texttt{p5-erdos-hajnal-lean4-v101.tar.gz}) accompanies this release and proves all six numbered results of the paper unconditionally (including the weighted quadratic fractional coloring theorem, the sharp Erd\H{o}s--Hajnal exponent $1/3$ for $P_5$ and $\overline{P_5}$, the module allocation and row-module lemmas, and the variable-form Lov\'asz local lemma lower bound from scratch), using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (19{,}010 declarations) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction steps.
+The accompanying Lean~4 archive proves the two theorems and four
+lemmas as numbered. It uses the original parameters in
+Lemma~\ref{lem:ramsey} and Theorem~\ref{thm:sharp}. The prescribed
+coverages, refined inequality and equality cases, improved estimates, application
+of Kim's bound and Section~\ref{sec:converse} are proved here on paper.
+The archive gives the statement map and verification records.
 
 \section*{Author contributions and use of AI}
 
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \small
 \raggedright
 \setlength{\itemsep}{3pt}
@@ -620,6 +749,12 @@ e70133. \doi{10.1112/plms.70133}.
 J. Spencer, Asymptotic lower bounds for Ramsey functions,
 \emph{Discrete Math.} \textbf{20} (1977), 69--76.
 \doi{10.1016/0012-365X(77)90044-9}.
+
+\bibitem{PW}
+Q. Peng and P. Wu,
+Sharp quadratic integral list-coloring and $\chi(G)\le\omega(G)^2$
+for all finite $P_5$-free graphs,
+preprint (2026). \doi{10.5281/zenodo.25694271}.
 
 \end{thebibliography}
 \end{document}
